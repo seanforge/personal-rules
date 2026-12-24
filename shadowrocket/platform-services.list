@@ -282,6 +282,10 @@ DOMAIN,www.apple.com
 DOMAIN,www.apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN,www.support.apple.com
 DOMAIN,xp.apple.com
+DOMAIN-SUFFIX,21vbc.com
+DOMAIN-SUFFIX,21vbluecloud.com
+DOMAIN-SUFFIX,21vbluecloud.net
+DOMAIN-SUFFIX,aggresmart.com
 DOMAIN-SUFFIX,azchcdna.com
 DOMAIN-SUFFIX,azchcdnb.com
 DOMAIN-SUFFIX,azchcdnc.com
@@ -302,6 +306,8 @@ DOMAIN-SUFFIX,azchcdnq.com
 DOMAIN-SUFFIX,azchcdnr.com
 DOMAIN-SUFFIX,azchcdns.com
 DOMAIN-SUFFIX,beatsbydre.com
+DOMAIN-SUFFIX,blueaggrestore.com
+DOMAIN-SUFFIX,bluecloudprod.com
 DOMAIN-SUFFIX,captive.apple.com
 DOMAIN-SUFFIX,cn.bing.com
 DOMAIN-SUFFIX,cn.bing.net
@@ -310,5 +316,9 @@ DOMAIN-SUFFIX,dcg.microsoft.com
 DOMAIN-SUFFIX,ditu.live.com
 DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com
 DOMAIN-SUFFIX,download.windowsupdate.com
+DOMAIN-SUFFIX,engkoo.com
+DOMAIN-SUFFIX,mcchcdn.com
+DOMAIN-SUFFIX,mschcdn.com
+DOMAIN-SUFFIX,o365cn.com
 DOMAIN-SUFFIX,r.bing.com
 DOMAIN-SUFFIX,th.bing.com
