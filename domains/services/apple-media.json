@@ -1,4 +1,7 @@
 {
+  "groups": [
+    "platform-exceptions"
+  ],
   "domain": [
     "news.apple.com",
     "podcasts.apple.com",

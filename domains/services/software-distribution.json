@@ -1,4 +1,7 @@
 {
+  "groups": [
+    "content-delivery"
+  ],
   "domain_suffix": [
     "amazonaws.com",
     "aws.amazon.com",

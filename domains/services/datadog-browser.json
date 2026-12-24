@@ -1,4 +1,7 @@
 {
+  "groups": [
+    "platform-exceptions"
+  ],
   "domain": [
     "browser-intake-datadoghq.com"
   ]

@@ -1,4 +1,8 @@
 {
+  "groups": [
+    "global-core",
+    "account-services"
+  ],
   "domain": [
     "venmo.s3.amazonaws.com"
   ]

@@ -1,4 +1,8 @@
 {
+  "groups": [
+    "global-core",
+    "consumer-services"
+  ],
   "domain_suffix": [
     "accounts.google.com",
     "pay.google.com",

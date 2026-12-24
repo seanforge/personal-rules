@@ -1,4 +1,7 @@
 {
+  "groups": [
+    "global-core"
+  ],
   "domain_suffix": [
     "1drv.ms",
     "aka.ms",

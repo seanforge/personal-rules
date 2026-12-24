@@ -1,4 +1,7 @@
 {
+  "groups": [
+    "regional-services"
+  ],
   "domain": [
     "alibaba.cdn.steampipe.steamcontent.com",
     "asusrouter.com",

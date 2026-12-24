@@ -1,4 +1,7 @@
 {
+  "groups": [
+    "global-core"
+  ],
   "domain_suffix": [
     "ggpht.com",
     "google.com",

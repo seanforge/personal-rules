@@ -1,4 +1,8 @@
 {
+  "groups": [
+    "global-core",
+    "content-delivery"
+  ],
   "domain_suffix": [
     "googlevideo.com",
     "youtu.be",

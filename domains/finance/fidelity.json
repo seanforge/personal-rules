@@ -1,4 +1,8 @@
 {
+  "groups": [
+    "global-core",
+    "account-services"
+  ],
   "domain_suffix": [
     "401k.com",
     "fidelity.com",

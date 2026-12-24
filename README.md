@@ -4,6 +4,8 @@ Edit the category files in [domains](domains). `domain_suffix` matches a domain 
 
 [sing-box](sing-box) provides JSON and compiled SRS files. [Shadowrocket](shadowrocket) provides LIST files. GitHub Actions builds and checks all three formats on changes to main.
 
+Each file declares one or more `groups`. See [misc](domains/misc) for the eight fixed names and optional additions. Set `formats` to a subset of `["sing-box", "shadowrocket"]` when needed. New JSON files are picked up recursively. The standalone Etsy files remain available for compatibility.
+
 To build locally, run `python3 build.py` with sing-box 1.12.14 on PATH.
 
 ## Sources

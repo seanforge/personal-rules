@@ -1,4 +1,8 @@
 {
+  "groups": [
+    "high-volume",
+    "account-services"
+  ],
   "domain_suffix": [
     "etsy.com",
     "etsystatic.com",

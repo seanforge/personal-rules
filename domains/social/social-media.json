@@ -1,4 +1,8 @@
 {
+  "groups": [
+    "global-core",
+    "consumer-services"
+  ],
   "domain_suffix": [
     "cdninstagram.com",
     "facebook.com",

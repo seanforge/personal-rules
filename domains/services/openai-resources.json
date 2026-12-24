@@ -1,4 +1,10 @@
 {
+  "groups": [
+    "high-volume"
+  ],
+  "formats": [
+    "shadowrocket"
+  ],
   "domain_suffix": [
     "chatgpt.livekit.cloud",
     "chatgpt.site",

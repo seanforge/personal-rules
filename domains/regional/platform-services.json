@@ -1,4 +1,10 @@
 {
+  "groups": [
+    "regional-services"
+  ],
+  "formats": [
+    "shadowrocket"
+  ],
   "domain": [
     "a1.mzstatic.com",
     "a2.mzstatic.com",
