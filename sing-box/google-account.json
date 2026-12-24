@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "accounts.google.com",
+        "pay.google.com",
+        "payments.google.com",
+        "wallet.google.com"
+      ]
+    }
+  ]
+}

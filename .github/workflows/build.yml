@@ -1,0 +1,46 @@
+name: Build domain sets
+on:
+  push:
+    branches: [main]
+    paths: ['domains/**', 'build.py', 'tests/**', '.github/workflows/build.yml', 'sing-box/**', 'shadowrocket/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: domain-sets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify and extract compiler
+        run: |
+          curl -fsSL --retry 3 https://github.com/SagerNet/sing-box/releases/download/v1.12.14/sing-box-1.12.14-linux-amd64.tar.gz -o "$RUNNER_TEMP/compiler.tar.gz"
+          echo "da47b82d032048f313f6448843a50162e14ed28f7d0f3bd69266ec0e5a2f458b  $RUNNER_TEMP/compiler.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/compiler.tar.gz" -C "$RUNNER_TEMP" --strip-components=1 sing-box-1.12.14-linux-amd64/sing-box
+      - name: Generate and test
+        run: |
+          export PATH="$RUNNER_TEMP:$PATH"
+          python3 build.py
+          python3 -m unittest discover -s tests
+      - name: Publish generated files
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- sing-box shadowrocket
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: rebuild domain sets"
+          gh auth setup-git
+          git push origin HEAD:main

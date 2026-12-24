@@ -1,9 +1,14 @@
-# Personal rules
+# Domain sets
 
-Supplemental domain sets for Shadowrocket and sing-box.
+Edit the category files in [domains](domains). `domain_suffix` matches a domain and its subdomains. `domain` matches only the specified hostname.
 
-| Service | Shadowrocket | sing-box (source) |
-| --- | --- | --- |
-| Etsy | [etsy.list](https://raw.githubusercontent.com/seanforge/personal-rules/main/shadowrocket/etsy.list) | [etsy.json](https://raw.githubusercontent.com/seanforge/personal-rules/main/sing-box/etsy.json) |
+[sing-box](sing-box) provides JSON and compiled SRS files. [Shadowrocket](shadowrocket) provides LIST files. GitHub Actions builds and checks all three formats on changes to main.
 
-Edit `etsy.txt`, run `python3 build.py`, then commit the source and both generated files together. Routing policies are defined by each client.
+To build locally, run `python3 build.py` with sing-box 1.12.14 on PATH.
+
+## Sources
+
+- [FDIC BankFind](https://banks.data.fdic.gov/bankfind-suite/) and curated financial service domains
+- Selected and adjusted entries from [SynlenceRule](https://github.com/SynlenceLab/SynlenceRule) and [MetaCubeX](https://github.com/MetaCubeX/meta-rules-dat)
+
+See [LICENSE](LICENSE) for the GNU GPL v3 terms.

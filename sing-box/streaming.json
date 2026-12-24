@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "disneyplus.com",
+        "hbomax.com",
+        "hulu.com",
+        "max.com",
+        "netflix.com",
+        "nflxvideo.net",
+        "primevideo.com"
+      ]
+    }
+  ]
+}
