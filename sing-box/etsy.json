@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "etsy.com",
+        "etsystatic.com",
+        "etsy.me"
+      ]
+    }
+  ]
+}
