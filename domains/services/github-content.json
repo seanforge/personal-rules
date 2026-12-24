@@ -1,6 +1,6 @@
 {
   "groups": [
-    "global-core"
+    "client-global-core"
   ],
   "domain": [
     "raw.githubusercontent.com"

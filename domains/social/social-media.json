@@ -1,7 +1,7 @@
 {
   "groups": [
-    "global-core",
-    "consumer-services"
+    "client-global-core",
+    "server-consumer-services"
   ],
   "domain_suffix": [
     "cdninstagram.com",

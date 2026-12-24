@@ -17,7 +17,7 @@ def matches(rule, host):
 class TestDomains(unittest.TestCase):
     def test_outputs(self):
         bundles = collect(ROOT / "domains")
-        names = {"bundle-" + g for g in GROUPS} | {"etsy"}
+        names = GROUPS | {"bundle-" + g.split("-", 1)[1] for g in GROUPS} | {"etsy"}
         for ext, folder in [("json", "sing-box"), ("srs", "sing-box"), ("list", "shadowrocket")]:
             self.assertEqual(names, {p.stem for p in (ROOT / folder).glob("*." + ext)})
         with tempfile.TemporaryDirectory() as directory:
@@ -30,6 +30,9 @@ class TestDomains(unittest.TestCase):
                 for kind in ("domain", "domain_suffix"):
                     values = [r.get(kind, []) for r in actual]
                     self.assertEqual(set(expected.get(kind, [])), {v for vs in values for v in ([vs] if isinstance(vs, str) else vs)})
+        for rules in bundles.values():
+            for group in GROUPS:
+                self.assertEqual(rules[group], rules["bundle-" + group.split("-", 1)[1]])
         for name, rule in bundles["shadowrocket"].items():
             listing = ROOT / "shadowrocket" / (name + ".list")
             lines = ["DOMAIN," + d for d in rule.get("domain", [])]
@@ -38,13 +41,13 @@ class TestDomains(unittest.TestCase):
 
     def test_membership(self):
         for rules in collect(ROOT / "domains").values():
-            for domain, second in [("etsy.com", "account-services"), ("etsystatic.com", "account-services"),
-                                   ("openai.com", "content-delivery"), ("oaiusercontent.com", "content-delivery")]:
+            for domain, second in [("etsy.com", "server-account-services"), ("etsystatic.com", "server-account-services"),
+                                   ("openai.com", "server-content-delivery"), ("oaiusercontent.com", "server-content-delivery")]:
                 for host in (domain, "sub." + domain):
-                    self.assertEqual({g for g, r in rules.items() if g.startswith("bundle-") and matches(r, host)},
-                                     {"bundle-high-volume", "bundle-" + second})
-            self.assertFalse(matches(rules["bundle-high-volume"], "browser-intake-datadoghq.com"))
-            self.assertTrue(matches(rules["bundle-platform-exceptions"], "browser-intake-datadoghq.com"))
+                    self.assertEqual({g for g, r in rules.items() if g in GROUPS and matches(r, host)},
+                                     {"client-high-volume", second})
+            self.assertFalse(matches(rules["client-high-volume"], "browser-intake-datadoghq.com"))
+            self.assertTrue(matches(rules["client-platform-exceptions"], "browser-intake-datadoghq.com"))
 
     def test_discovery_formats_and_conflict(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -52,13 +55,13 @@ class TestDomains(unittest.TestCase):
             shutil.copytree(ROOT / "domains", root)
             path = root / "new" / "sample.json"
             path.parent.mkdir()
-            data = dict(groups=["regional-services"], formats=["shadowrocket"], domain=["sub.example.org"])
+            data = dict(groups=["client-regional-services"], formats=["shadowrocket"], domain=["sub.example.org"])
             path.write_text(json.dumps(data))
             sets = collect(root)
             for fmt, groups in sets.items():
-                self.assertEqual(matches(groups["bundle-regional-services"], "sub.example.org"), fmt == "shadowrocket")
+                self.assertEqual(matches(groups["client-regional-services"], "sub.example.org"), fmt == "shadowrocket")
             other = path.with_name("second.json")
-            other.write_text(json.dumps(dict(groups=["global-core"], domain_suffix=["example.org"])))
+            other.write_text(json.dumps(dict(groups=["client-global-core"], domain_suffix=["example.org"])))
             with self.assertRaisesRegex(ValueError, "Overlap"):
                 collect(root)
             path.unlink()
@@ -68,6 +71,6 @@ class TestDomains(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.json"
             for entry in ["", "127.0.0.1", "https://example.com", "example.com,A", "x.local", "a@b.org", "bad.cn"]:
-                path.write_text(json.dumps({"groups": ["global-core"], "domain": [entry]}))
+                path.write_text(json.dumps({"groups": ["client-global-core"], "domain": [entry]}))
                 with self.assertRaises(ValueError):
                     read_category(path)

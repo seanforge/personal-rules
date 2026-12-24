@@ -1,6 +1,6 @@
 {
   "groups": [
-    "consumer-services"
+    "server-consumer-services"
   ],
   "domain_suffix": []
 }

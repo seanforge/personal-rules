@@ -1,6 +1,6 @@
 {
   "groups": [
-    "high-volume"
+    "client-high-volume"
   ],
   "formats": [
     "shadowrocket"

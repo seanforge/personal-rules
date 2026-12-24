@@ -1,7 +1,7 @@
 {
   "groups": [
-    "high-volume",
-    "account-services"
+    "client-high-volume",
+    "server-account-services"
   ],
   "domain_suffix": [
     "etsy.com",

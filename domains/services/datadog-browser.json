@@ -1,6 +1,6 @@
 {
   "groups": [
-    "platform-exceptions"
+    "client-platform-exceptions"
   ],
   "domain": [
     "browser-intake-datadoghq.com"

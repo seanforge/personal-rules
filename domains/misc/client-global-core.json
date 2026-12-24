@@ -1,6 +1,6 @@
 {
   "groups": [
-    "content-delivery"
+    "client-global-core"
   ],
   "domain_suffix": []
 }

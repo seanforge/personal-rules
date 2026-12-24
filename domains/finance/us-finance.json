@@ -1,7 +1,7 @@
 {
   "groups": [
-    "global-core",
-    "account-services"
+    "client-global-core",
+    "server-account-services"
   ],
   "domain_suffix": [
     "1firstbank.com",

@@ -1,7 +1,7 @@
 {
   "groups": [
-    "global-core",
-    "content-delivery"
+    "client-global-core",
+    "server-content-delivery"
   ],
   "domain_suffix": [
     "googlevideo.com",

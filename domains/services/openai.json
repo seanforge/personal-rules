@@ -1,7 +1,7 @@
 {
   "groups": [
-    "high-volume",
-    "content-delivery"
+    "client-high-volume",
+    "server-content-delivery"
   ],
   "domain_suffix": [
     "chat.com",

@@ -10,8 +10,8 @@ LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 
 GROUPS = {
-    "platform-exceptions", "regional-services", "high-volume", "global-core",
-    "global-services", "account-services", "content-delivery", "consumer-services",
+    "client-platform-exceptions", "client-regional-services", "client-high-volume", "client-global-core",
+    "client-global-services", "server-account-services", "server-content-delivery", "server-consumer-services",
 }
 FORMATS = ("sing-box", "shadowrocket")
 FIELDS = ("domain", "domain_suffix")
@@ -37,7 +37,7 @@ def read_category(path):
                     or len(labels) < 2 or not all(LABEL.fullmatch(label) for label in labels)
                     or labels[-1].isdigit() or labels[-1] in {"internal", "lan", "local", "invalid", "localhost", "arpa"}):
                 raise ValueError(f"Invalid or duplicate domain in {path.name}")
-            if groups != ["regional-services"] and labels[-1] == "cn":
+            if groups != ["client-regional-services"] and labels[-1] == "cn":
                 raise ValueError(f"Unexpected regional entry in {path.name}")
             seen.add(domain)
     return groups, formats, source
@@ -45,9 +45,9 @@ def read_category(path):
 
 # A specific hostname may intentionally coexist with a broader suffix.
 EXCEPTIONS = {
-    ("regional-services", "domain", "steampipe.steamcontent.tnkjmec.com", "global-services", "steamcontent.tnkjmec.com"),
-    ("account-services", "domain", "venmo.s3.amazonaws.com", "content-delivery", "amazonaws.com"),
-    ("content-delivery", "domain_suffix", "aws.amazon.com", "consumer-services", "amazon.com"),
+    ("client-regional-services", "domain", "steampipe.steamcontent.tnkjmec.com", "client-global-services", "steamcontent.tnkjmec.com"),
+    ("server-account-services", "domain", "venmo.s3.amazonaws.com", "server-content-delivery", "amazonaws.com"),
+    ("server-content-delivery", "domain_suffix", "aws.amazon.com", "server-consumer-services", "amazon.com"),
 }
 
 
@@ -65,9 +65,9 @@ def check_pair(bundles, group, other):
 
 def check_overlap(bundles):
     pairs = {
-        "regional-services": ["platform-exceptions", "high-volume", "global-core", "global-services"],
-        "high-volume": ["platform-exceptions", "global-core", "global-services"],
-        "content-delivery": ["account-services", "consumer-services"],
+        "client-regional-services": ["client-platform-exceptions", "client-high-volume", "client-global-core", "client-global-services"],
+        "client-high-volume": ["client-platform-exceptions", "client-global-core", "client-global-services"],
+        "server-content-delivery": ["server-account-services", "server-consumer-services"],
     }
     for group, others in pairs.items():
         for other in others:
@@ -82,7 +82,7 @@ def collect(directory):
     for path in sorted(directory.rglob("*.json")):
         groups, formats, source = read_category(path)
         if path.stem == "etsy":
-            if legacy or set(groups) != {"high-volume", "account-services"} or set(formats) != set(FORMATS):
+            if legacy or set(groups) != {"client-high-volume", "server-account-services"} or set(formats) != set(FORMATS):
                 raise ValueError("Invalid Etsy compatibility source")
             legacy = source
         for fmt in formats:
@@ -98,7 +98,9 @@ def collect(directory):
             rule["domain"] -= rule["domain_suffix"]
             if not any(rule.values()):
                 raise ValueError(f"Empty bundle {fmt}/{group}")
-            outputs["bundle-" + group] = {k: sorted(v) for k, v in rule.items() if v}
+            outputs[group] = {k: sorted(v) for k, v in rule.items() if v}
+            # Keep the previous subscription URLs synchronized during migration.
+            outputs["bundle-" + group.split("-", 1)[1]] = outputs[group]
         bundles[fmt] = outputs
     return bundles
 

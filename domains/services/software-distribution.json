@@ -1,6 +1,6 @@
 {
   "groups": [
-    "content-delivery"
+    "server-content-delivery"
   ],
   "domain_suffix": [
     "amazonaws.com",

@@ -1,6 +1,6 @@
 {
   "groups": [
-    "global-services"
+    "client-global-services"
   ],
   "domain_suffix": [
     "acompli.com",

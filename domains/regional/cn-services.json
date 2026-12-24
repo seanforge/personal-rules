@@ -1,6 +1,6 @@
 {
   "groups": [
-    "regional-services"
+    "client-regional-services"
   ],
   "domain": [
     "alibaba.cdn.steampipe.steamcontent.com",
