@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "amazonaws.com",
+        "aws.amazon.com",
+        "chat.com",
+        "chatgpt.com",
+        "cloudfront.net",
+        "dl.google.com",
+        "docker.com",
+        "docker.io",
+        "googlevideo.com",
+        "gvt1.com",
+        "npmjs.org",
+        "oaistatic.com",
+        "oaistatsig.com",
+        "oaiusercontent.com",
+        "openai.com",
+        "pypi.org",
+        "pythonhosted.org",
+        "sora.com",
+        "youtu.be",
+        "youtube.com",
+        "ytimg.com"
+      ]
+    }
+  ]
+}

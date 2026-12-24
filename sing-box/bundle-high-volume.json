@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "chat.com",
+        "chatgpt.com",
+        "etsy.com",
+        "etsy.me",
+        "etsystatic.com",
+        "oaistatic.com",
+        "oaistatsig.com",
+        "oaiusercontent.com",
+        "openai.com",
+        "sora.com"
+      ]
+    }
+  ]
+}

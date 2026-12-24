@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain": [
+        "browser-intake-datadoghq.com",
+        "news.apple.com",
+        "podcasts.apple.com",
+        "testflight.apple.com",
+        "tv.apple.com"
+      ]
+    }
+  ]
+}
