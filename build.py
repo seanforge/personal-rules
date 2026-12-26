@@ -45,6 +45,8 @@ def read_category(path):
 
 # A specific hostname may intentionally coexist with a broader suffix.
 EXCEPTIONS = {
+    # The desktop package repository is distinct from the general Claude service.
+    ("server-content-delivery", "domain", "downloads.claude.ai", "server-consumer-services", "claude.ai"),
     ("client-regional-services", "domain", "steampipe.steamcontent.tnkjmec.com", "client-global-services", "steamcontent.tnkjmec.com"),
     ("server-account-services", "domain", "venmo.s3.amazonaws.com", "server-content-delivery", "amazonaws.com"),
     ("server-content-delivery", "domain_suffix", "aws.amazon.com", "server-consumer-services", "amazon.com"),

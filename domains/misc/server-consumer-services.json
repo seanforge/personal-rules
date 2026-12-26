@@ -2,5 +2,9 @@
   "groups": [
     "server-consumer-services"
   ],
-  "domain_suffix": []
+  "domain": [
+    "api.whatsapp.net",
+    "pinterest.com",
+    "www.pinterest.com"
+  ]
 }
