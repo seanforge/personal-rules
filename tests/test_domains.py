@@ -49,6 +49,22 @@ class TestDomains(unittest.TestCase):
             self.assertFalse(matches(rules["client-high-volume"], "browser-intake-datadoghq.com"))
             self.assertTrue(matches(rules["client-platform-exceptions"], "browser-intake-datadoghq.com"))
 
+    def test_exact_service_hosts(self):
+        for rules in collect(ROOT / "domains").values():
+            delivery = rules["server-content-delivery"]
+            consumer = rules["server-consumer-services"]
+            self.assertTrue(matches(delivery, "downloads.claude.ai"))
+            self.assertTrue(matches(consumer, "downloads.claude.ai"))
+            for host in ("api.claude.ai", "claude.ai", "sub.downloads.claude.ai"):
+                self.assertFalse(matches(delivery, host))
+                self.assertTrue(matches(consumer, host))
+            for host in ("api.whatsapp.net", "pinterest.com", "www.pinterest.com"):
+                self.assertTrue(matches(consumer, host))
+                self.assertFalse(matches(delivery, host))
+                self.assertFalse(matches(consumer, "sub." + host))
+            for host in ("media.whatsapp.net", "pinimg.com"):
+                self.assertFalse(matches(consumer, host))
+
     def test_discovery_formats_and_conflict(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "domains"
