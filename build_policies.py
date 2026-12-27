@@ -99,6 +99,19 @@ def combine(rules, mode="or"):
     return {"type": "logical", "mode": mode, "rules": rules}
 
 
+def special_suffixes():
+    """Local names, reserved TLDs and special-use reverse zones."""
+    names = set("example internal invalid lan local localdomain localhost test home.arpa".split())
+    zones = set("10 127 168.192 254.169 2.0.192 100.51.198 113.0.203 255.255.255.255".split())
+    zones.update(f"{n}.172" for n in range(16, 32))
+    zones.update(f"{n}.100" for n in range(64, 128))
+    names.update(f"{zone}.in-addr.arpa" for zone in zones)
+    names.update(f"{n}.e.f.ip6.arpa" for n in "89ab")
+    names.update({"d.f.ip6.arpa", "8.b.d.0.1.0.0.2.ip6.arpa",
+                  ipaddress.ip_address("::1").reverse_pointer})
+    return names
+
+
 def inline(node):
     if set(node) - FIELDS - {"include", "exclude"}:
         raise ValueError("Unknown policy field")
@@ -113,6 +126,8 @@ def inline(node):
                 if not net.is_global or net.is_multicast:
                     raise ValueError("Expected public network")
             elif key in ("domain", "domain_suffix"):
+                if key == "domain_suffix" and value in {"cn", "alipay"}:
+                    continue
                 labels = value.encode("idna").decode().split(".")
                 if (len(labels) < 2 or len(value) > 253 or labels[-1].isdigit()
                         or labels[-1] in {"internal", "local", "lan", "localhost", "arpa"}
@@ -139,6 +154,8 @@ class Resolver:
             kind, _, name = node.partition(":")
             if not NAME.fullmatch(name) or ".." in name:
                 raise ValueError("Invalid reference")
+            if node == "builtin:special-use":
+                return [{"domain_suffix": sorted(special_suffixes())}]
             if kind in SOURCES:
                 self.remote.add(node)
                 return [node]  # placeholder for the dependency discovery pass

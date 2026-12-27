@@ -21,6 +21,15 @@ class Policies(unittest.TestCase):
         self.assertEqual(calls, ["site:example"])
         self.assertEqual(result, {"one": [rule], "two": [rule]})
 
+    def test_special_use(self):
+        rule, = Resolver({}).expand("builtin:special-use")
+        names = set(rule["domain_suffix"])
+        self.assertEqual(len(names), 104)
+        self.assertIn("home.arpa", names)
+        self.assertIn("localhost", names)
+        self.assertNotIn("arpa", names)
+        self.assertNotIn("com", names)
+
     def test_invalid_references(self):
         for ref in ["shared:missing", "site:../bad", "shared:cycle", {}, {"include": "bad"}]:
             with self.assertRaises(ValueError):
@@ -64,6 +73,10 @@ class Compiled(unittest.TestCase):
                     return name
 
         for host, client, server in [
+            ("example.cn", "direct", None),
+            ("example.alipay", "direct", None),
+            ("example.local", "direct", None),
+            ("example.home.arpa", "direct", None),
             ("www.baidu.com", "direct", None),
             ("github.com", "daily", "datacenter"),
             ("chatgpt.com", "high-volume", "datacenter"),

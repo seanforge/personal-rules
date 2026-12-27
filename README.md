@@ -28,6 +28,7 @@ A policy can combine public entries with nested references. For example,
 Each node matches its own entries or any include, minus any exclude. Exclusions are scoped to that node.
 `category:name` reads `policies/shared/name.json` and `shared:name` reads a group in `common.json`.
 `site:` and `geoip:` use MetaCubeX geosite and geoip. `syn:` uses SynlenceRule.
+`builtin:special-use` expands local names, reserved suffixes and special-use reverse zones in the regional group. The regional TLDs are explicit suffixes in the same group, ahead of broader classifications.
 References are resolved at build time. Each upstream repository is pinned to one revision per run.
 
 ## Build
