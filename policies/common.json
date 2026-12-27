@@ -1,0 +1,107 @@
+{
+  "platform": {
+    "include": [
+      "category:apple-media",
+      "category:datadog-browser"
+    ]
+  },
+  "regional": {
+    "include": [
+      "category:cn-core",
+      "category:cn-services",
+      "syn:AliPay",
+      "syn:WeChat",
+      "site:apple@cn",
+      "site:microsoft@cn"
+    ]
+  },
+  "global": {
+    "include": [
+      "category:international-retail",
+      "category:marketplaces",
+      "category:fidelity",
+      "category:financial-services",
+      "category:us-finance",
+      "category:venmo-assets",
+      "category:ai",
+      "category:github-content",
+      "category:global-supplement",
+      "category:google-account",
+      "category:google-web",
+      "category:streaming",
+      "category:youtube",
+      "category:short-links",
+      "category:social-media",
+      "category:global-services",
+      "site:github",
+      "site:schwab"
+    ]
+  },
+  "bulk": {
+    "include": [
+      "category:etsy",
+      "category:openai",
+      "site:openai"
+    ]
+  },
+  "accounts": {
+    "include": [
+      "category:etsy",
+      "category:international-retail",
+      "category:fidelity",
+      "category:us-finance",
+      "category:venmo-assets",
+      "category:short-links",
+      "site:schwab"
+    ]
+  },
+  "delivery": {
+    "include": [
+      "category:openai",
+      "category:software-distribution",
+      "category:youtube",
+      "site:openai",
+      "site:youtube",
+      "site:github",
+      "site:aws"
+    ]
+  },
+  "commerce": {
+    "include": [
+      "site:category-finance",
+      "site:category-ecommerce",
+      "site:amazon",
+      "site:paypal"
+    ]
+  },
+  "social": {
+    "include": [
+      "site:category-social-media-!cn",
+      "site:tiktok"
+    ]
+  },
+  "media": {
+    "include": [
+      "site:netflix",
+      "site:disney",
+      "site:hbo",
+      "site:hulu",
+      "site:primevideo",
+      "site:twitch"
+    ]
+  },
+  "consumer": {
+    "include": [
+      "category:marketplaces",
+      "category:financial-services",
+      "category:ai",
+      "category:google-account",
+      "category:streaming",
+      "category:social-media",
+      "shared:commerce",
+      "shared:social",
+      "shared:media",
+      "site:category-ai-!cn"
+    ]
+  }
+}

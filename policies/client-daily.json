@@ -1,0 +1,7 @@
+{
+  "include": [
+    "shared:platform",
+    "shared:global",
+    "site:geolocation-!cn"
+  ]
+}

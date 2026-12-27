@@ -1,0 +1,4 @@
+{
+  "include": ["shared:bulk"],
+  "exclude": ["shared:platform"]
+}

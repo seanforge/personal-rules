@@ -1,12 +1,48 @@
-# Domain sets
+# Standalone sing-box rule sets
 
-Edit the category files in [domains](domains). `domain_suffix` matches a domain and its subdomains. `domain` matches only the specified hostname.
+V2 publishes five binary files at the root of the `rules-v2` branch.
+Use `https://raw.githubusercontent.com/<owner>/<repo>/rules-v2/<name>.srs` after the first successful main build.
 
-[sing-box](sing-box) provides JSON and compiled SRS files. [Shadowrocket](shadowrocket) provides LIST files. GitHub Actions builds and checks all three formats on changes to main.
+Within each layer, evaluate from left to right. Overlap is intentional.
 
-Each file declares one or more `groups`. See [misc](domains/misc) for the eight fixed names and optional additions. Set `formats` to a subset of `["sing-box", "shadowrocket"]` when needed. New JSON files are picked up recursively. Use the five `client-*` groups on devices and the three `server-*` groups on servers. Previous `bundle-*` and standalone Etsy URLs remain available for compatibility.
+- Client — `client-direct` → `client-high-volume` → `client-daily`
+- Server — `server-datacenter` → `server-isp`
 
-To build locally, run `python3 build.py` with sing-box 1.12.14 on PATH.
+The files classify destinations. Configure actions, defaults, local overrides, authentication, port rules and DNS separately. Keep domain matching ahead of any IP-only fallback. The direct set includes network ranges and can only match those when the destination address is available. Keep separate DNS classifications where services in one set need different resolvers.
+
+## Edit
+
+Edit the five [policies](policies) directly or reuse groups in [common.json](policies/common.json).
+A policy can combine public entries with nested references. For example,
+
+```json
+{
+  "domain": ["static.example.org"],
+  "domain_suffix": ["example.net"],
+  "include": ["shared:media", "site:github"],
+  "exclude": ["category:etsy"]
+}
+```
+
+`domain` matches an exact host. `domain_suffix` includes subdomains. Use `ip_cidr` for public networks.
+Each node matches its own entries or any include, minus any exclude. Exclusions are scoped to that node.
+`category:name` reads `policies/shared/name.json` and `shared:name` reads a group in `common.json`.
+`site:` and `geoip:` use MetaCubeX geosite and geoip. `syn:` uses SynlenceRule.
+References are resolved at build time. Each upstream repository is pinned to one revision per run.
+
+## Build
+
+With Python 3.12 and sing-box 1.12.14 on PATH, run
+
+```sh
+python3 build_policies.py
+python3 -m unittest discover -s tests -p test_policies.py
+```
+
+Actions verifies pull requests. Relevant pushes to main, daily runs at 19:17 UTC and manual runs on main publish the five tested files together when changed.
+Failed builds leave the previous release in place. Automatic publication stops if a file shrinks by more than half. Inspect the input changes before using a manual run to accept that reduction.
+
+V1 is frozen. Existing files under `sing-box/` and `shadowrocket/` remain at their original paths. V2 does not read `domains/` or run `build.py`.
 
 ## Sources
 

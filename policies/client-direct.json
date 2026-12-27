@@ -1,0 +1,14 @@
+{
+  "include": [
+    "shared:regional",
+    {
+      "include": ["site:cn"],
+      "exclude": ["shared:bulk", "shared:global"]
+    },
+    {
+      "include": ["geoip:cn"],
+      "exclude": ["shared:bulk", "shared:global", "site:geolocation-!cn"]
+    }
+  ],
+  "exclude": ["shared:platform"]
+}
