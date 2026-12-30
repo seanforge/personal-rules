@@ -49,6 +49,15 @@ class TestDomains(unittest.TestCase):
             self.assertFalse(matches(rules["client-high-volume"], "browser-intake-datadoghq.com"))
             self.assertTrue(matches(rules["client-platform-exceptions"], "browser-intake-datadoghq.com"))
 
+    def test_factset_auth_host(self):
+        for rules in collect(ROOT / "domains").values():
+            account = rules["server-account-services"]
+            self.assertTrue(matches(account, "auth.factset.com"))
+            for host in ("factset.com", "api.factset.com", "sub.auth.factset.com",
+                         "auth.factset.com.example.org"):
+                self.assertFalse(matches(account, host))
+            self.assertFalse(matches(rules["server-content-delivery"], "auth.factset.com"))
+
     def test_discovery_formats_and_conflict(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "domains"
