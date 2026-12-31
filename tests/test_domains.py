@@ -67,6 +67,15 @@ class TestDomains(unittest.TestCase):
             path.unlink()
             collect(root)
 
+    def test_wells_fargo_alternate_host(self):
+        for rules in collect(ROOT / "domains").values():
+            account = rules["server-account-services"]
+            self.assertTrue(matches(account, "wf.com"))
+            for host in ("sub.wf.com", "media.wf.com", "wf.com.example.org", "notwf.com"):
+                self.assertFalse(matches(account, host))
+            self.assertTrue(matches(account, "www.wellsfargo.com"))
+            self.assertFalse(matches(rules["server-content-delivery"], "wf.com"))
+
     def test_reject_invalid_entries(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.json"
