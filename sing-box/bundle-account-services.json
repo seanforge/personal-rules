@@ -4,7 +4,8 @@
     {
       "domain": [
         "t.co",
-        "venmo.s3.amazonaws.com"
+        "venmo.s3.amazonaws.com",
+        "wf.com"
       ],
       "domain_suffix": [
         "1firstbank.com",
