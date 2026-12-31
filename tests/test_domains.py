@@ -39,6 +39,14 @@ class TestDomains(unittest.TestCase):
             lines += ["DOMAIN-SUFFIX," + d for d in rule.get("domain_suffix", [])]
             self.assertCountEqual(listing.read_text().splitlines(), lines)
 
+    def test_krisha_suffix(self):
+        for rules in collect(ROOT / "domains").values():
+            for host in ("krisha.kz", "www.krisha.kz"):
+                self.assertEqual({g for g in GROUPS if matches(rules[g], host)},
+                                 {"server-consumer-services"})
+            for host in ("notkrisha.kz", "krisha.kz.example.org"):
+                self.assertFalse(matches(rules["server-consumer-services"], host))
+
     def test_membership(self):
         for rules in collect(ROOT / "domains").values():
             for domain, second in [("etsy.com", "server-account-services"), ("etsystatic.com", "server-account-services"),
