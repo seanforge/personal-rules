@@ -2,5 +2,8 @@
   "groups": [
     "server-account-services"
   ],
+  "domain": [
+    "auth.factset.com"
+  ],
   "domain_suffix": []
 }
