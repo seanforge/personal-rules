@@ -1,0 +1,6 @@
+{
+  "include": [
+    "shared:accounts",
+    "shared:consumer"
+  ]
+}

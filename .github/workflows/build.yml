@@ -1,16 +1,18 @@
-name: Build domain sets
+name: Build rule sets
 on:
   push:
     branches: [main]
-    paths: ['domains/**', 'build.py', 'tests/**', '.github/workflows/build.yml', 'sing-box/**', 'shadowrocket/**']
+    paths: ['policies/**', 'build_policies.py', 'tests/test_policies.py', '.github/workflows/build.yml']
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 19 * * *"
 
 permissions:
   contents: read
 
 concurrency:
-  group: domain-sets-${{ github.ref }}
+  group: rule-sets-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -30,8 +32,15 @@ jobs:
       - name: Generate and test
         run: |
           export PATH="$RUNNER_TEMP:$PATH"
-          python3 build.py
-          python3 -m unittest discover -s tests
+          python3 build_policies.py
+          python3 -m unittest discover -s tests -p test_policies.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: compiled
+          path: dist/*.srs
+          if-no-files-found: error
+          retention-days: 1
 
   publish:
     needs: verify
@@ -40,28 +49,43 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          persist-credentials: false
-      - name: Verify and extract compiler
-        run: |
-          curl -fsSL --retry 3 https://github.com/SagerNet/sing-box/releases/download/v1.12.14/sing-box-1.12.14-linux-amd64.tar.gz -o "$RUNNER_TEMP/compiler.tar.gz"
-          echo "da47b82d032048f313f6448843a50162e14ed28f7d0f3bd69266ec0e5a2f458b  $RUNNER_TEMP/compiler.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/compiler.tar.gz" -C "$RUNNER_TEMP" --strip-components=1 sing-box-1.12.14-linux-amd64/sing-box
-      - name: Generate and test
-        run: |
-          export PATH="$RUNNER_TEMP:$PATH"
-          python3 build.py
-          python3 -m unittest discover -s tests
-      - name: Publish generated files
+          name: compiled
+          path: incoming
+      - name: Publish verified rule sets
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          git add -A -- sing-box shadowrocket
+          set -euo pipefail
+          gh auth setup-git
+          git init -q -b rules-v2 release
+          cd release
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          old=$(git ls-remote origin refs/heads/rules-v2)
+          if [[ -n "$old" ]]; then
+            git fetch --depth=1 origin refs/heads/rules-v2
+            git reset --hard FETCH_HEAD
+          fi
+          files=(client-{direct,high-volume,daily}.srs server-{datacenter,isp}.srs)
+          for file in "${files[@]}"; do
+            test -s "../incoming/$file"
+            test ! -L "$file"
+            if [[ -f "$file" && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+              if (( $(stat -c%s "../incoming/$file") * 2 < $(stat -c%s "$file") )); then
+                echo "::error::Unexpected size reduction in $file"
+                exit 1
+              fi
+            fi
+            cp "../incoming/$file" "$file"
+          done
+          git add -- "${files[@]}"
+          test "$(git ls-files | wc -l)" -eq 5
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore: rebuild domain sets"
-          gh auth setup-git
-          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then exit 0; fi
-          git push origin HEAD:main
+          git commit -qm "Refresh compiled rule sets from $GITHUB_SHA"
+          current=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then exit 0; fi
+          git push origin HEAD:refs/heads/rules-v2
