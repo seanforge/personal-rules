@@ -84,6 +84,15 @@ class TestDomains(unittest.TestCase):
             self.assertTrue(matches(account, "www.wellsfargo.com"))
             self.assertFalse(matches(rules["server-content-delivery"], "wf.com"))
 
+    def test_discord_service_hosts(self):
+        for rules in collect(ROOT / "domains").values():
+            for host in ("discord.com", "discord.gg", "gateway.discord.gg"):
+                self.assertEqual({g for g in GROUPS if matches(rules[g], host)},
+                                 {"server-consumer-services"})
+            for host in ("updates.discord.com", "cdn.discordapp.com", "discord.media",
+                         "sub.discord.gg", "notdiscord.com", "discord.com.example.org"):
+                self.assertFalse(matches(rules["server-consumer-services"], host))
+
     def test_reject_invalid_entries(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.json"

@@ -1,0 +1,10 @@
+{
+  "groups": [
+    "server-consumer-services"
+  ],
+  "domain": [
+    "discord.com",
+    "discord.gg",
+    "gateway.discord.gg"
+  ]
+}
