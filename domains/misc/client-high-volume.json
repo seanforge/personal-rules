@@ -2,5 +2,8 @@
   "groups": [
     "client-high-volume"
   ],
-  "domain_suffix": []
+  "domain_suffix": [],
+  "domain": [
+    "www.gogetsy.com"
+  ]
 }
