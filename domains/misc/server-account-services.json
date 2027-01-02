@@ -2,5 +2,10 @@
   "groups": [
     "server-account-services"
   ],
-  "domain_suffix": []
+  "domain_suffix": [],
+  "domain": [
+    "login.live.com",
+    "login.microsoft.com",
+    "login.microsoftonline.com"
+  ]
 }
